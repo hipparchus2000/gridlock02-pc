@@ -1,4 +1,4 @@
-# GRIDLOCK '02 — Windows (PC) port
+# GRIDLOCK '02 — Windows and Android ports
 
 Midtown Manhattan, autumn 2002. Skate Hell's Kitchen, steal any car, ride
 motorcycles and BMX bikes, wreck soft-body cars, run from the police, or work
@@ -13,10 +13,23 @@ libraries beyond the operating system and OpenGL.
 *Screenshots taken on the Windows machine listed under "Tested on" below,
 22 December 2026. The port runs.*
 
+![Title screen, running on Android](screenshots/android-title.jpg)
+
+![Gameplay with touch controls, running on Android](screenshots/android-gameplay.jpg)
+
+*Android screenshots, 23 December 2026, on the Pixileak tablet listed
+under "Tested on" below. Android is a known-good target too.*
+
 ## Download
 
 Grab `gridlock02-windows.zip` from the
 [Releases](../../releases) page, unzip, and double-click `gridlock.exe`.
+For Android, grab `gridlock02-android-v0.6-unified.apk` from Releases
+(arm64, Android 8+, landscape; allow install from unknown sources).
+One APK for all hardware: it picks its shader set and resolution from
+the GPU at startup — ultralite (960px cap, ~30fps budget) on weak
+PowerVR-class GPUs, full shaders up to 1920px on beefier tablets, so a
+more advanced tablet automatically gets a sharper picture.
 Single static executable, no installer, no DLLs beyond Windows system
 libraries and OpenGL. Needs a GPU/driver with OpenGL 4.1.
 
@@ -44,7 +57,10 @@ assets. Windowing on macOS goes through the Objective-C runtime so the
 whole program stays plain C++.
 
 This repository is a **Windows port** of that file, made 22 December 2026
-so the game could be run as a plain Windows `.exe`. The game itself —
+so the game could be run as a plain Windows `.exe`, plus an **Android
+port** made 23 December 2026 from the Windows port (see `android/`:
+NativeActivity, OpenGL ES 3, touch controls, AAudio; the game body is
+the same code, `android/tools/patch.py` swaps the platform layer). The game itself —
 logic, world generation, physics, jobs, OpenGL renderer and shaders — is
 Bijan's original code. Only the platform layer was replaced:
 
@@ -78,6 +94,14 @@ above) — a roughly six-year-old laptop with modest integrated graphics:
 
 If it runs on that, it should run on most Windows PCs with an OpenGL 4.1
 driver.
+
+Android, verified by Jeff 23 December 2026 (screenshots above) on a
+**Pixileak P60** tablet — Unisoc T310, PowerVR GE8300. The DevCheck app
+rates its system performance at about **359**, super low, and the game
+still works: title, music, gameplay, touch controls. Resolution and
+performance scale with the hardware (see Download above and
+`android/README.md`): soft ~30fps ultralite on the Pixileak, full
+shaders and up to 1920px on a stronger tablet.
 
 ## Build it yourself
 
