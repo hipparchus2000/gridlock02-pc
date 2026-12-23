@@ -1,4 +1,8 @@
-# GRIDLOCK '02 — Windows and Android ports
+# GRIDLOCK '02 — Windows, Android and iOS ports
+
+Windows and Android are known-good, tested targets. The iOS port in
+`ios/` is **untested**: we do not have an Apple Developer subscription
+(£79/year), so it has never been compiled in Xcode or run on a device.
 
 Midtown Manhattan, autumn 2002. Skate Hell's Kitchen, steal any car, ride
 motorcycles and BMX bikes, wreck soft-body cars, run from the police, or work
@@ -33,6 +37,10 @@ more advanced tablet automatically gets a sharper picture.
 Single static executable, no installer, no DLLs beyond Windows system
 libraries and OpenGL. Needs a GPU/driver with OpenGL 4.1.
 
+There is no iOS download: the iOS port is source-only and untested
+(no Apple Developer subscription, £79/year — see `ios/README.md`).
+Building it needs a Mac with Xcode and your own signing team.
+
 First launch generates the city, signs and sounds — give it a minute.
 Progress is saved in `%APPDATA%\GRIDLOCK 02\save.txt`.
 
@@ -45,9 +53,7 @@ notes so you can check what you downloaded.
 
 The original game is **GRIDLOCK '02** by **Bijan Bowen**
 ([OminousIndustries/gridlock-02](https://github.com/OminousIndustries/gridlock-02)),
-created with **Claude Opus 5.5** — Jeff's understanding from Bijan's test;
-the original repository README describes it as a "Claude Opus 5.6 test",
-so the exact model version is stated differently in the two places.
+created with **Claude Opus 5.6**.
 By Jeff's recollection the original took about **8 hours** to create;
 the token count is unknown.
 
@@ -60,7 +66,10 @@ This repository is a **Windows port** of that file, made 22 December 2026
 so the game could be run as a plain Windows `.exe`, plus an **Android
 port** made 23 December 2026 from the Windows port (see `android/`:
 NativeActivity, OpenGL ES 3, touch controls, AAudio; the game body is
-the same code, `android/tools/patch.py` swaps the platform layer). The game itself —
+the same code, `android/tools/patch.py` swaps the platform layer), plus
+an **iOS port** made 23 December 2026 (see `ios/`: UIKit, OpenGL ES 3,
+same touch controls; **untested** — no Apple Developer subscription at
+£79/year, never compiled in Xcode or run on a device). The game itself —
 logic, world generation, physics, jobs, OpenGL renderer and shaders — is
 Bijan's original code. Only the platform layer was replaced:
 
@@ -102,6 +111,10 @@ still works: title, music, gameplay, touch controls. Resolution and
 performance scale with the hardware (see Download above and
 `android/README.md`): soft ~30fps ultralite on the Pixileak, full
 shaders and up to 1920px on a stronger tablet.
+
+iOS: **not tested on anything.** No Apple Developer subscription
+(£79/year), no Xcode build, no device or simulator run — syntax-checked
+against stub headers only. See `ios/README.md` for the known risks.
 
 ## Build it yourself
 
@@ -153,7 +166,7 @@ Land a trick or wreck a car, then hit **Z** to watch the replay.
 Original game © Bijan Bowen,
 [OminousIndustries/gridlock-02](https://github.com/OminousIndustries/gridlock-02).
 The original repository contains **no licence file**, so default copyright
-applies to the original code. This Windows port is shared for personal,
+applies to the original code. These ports are shared for personal,
 non-commercial use with attribution; it is not a relicensing of the
 original. If you are the original author and want this taken down or
 changed, open an issue.
